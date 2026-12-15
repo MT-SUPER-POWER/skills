@@ -1,0 +1,47 @@
+# skills
+
+个人 AI Agent 技能（Skills）、常驻规则（Rules）与多端插件（Plugins）上游仓库，按领域分类沉淀，并适配多端插件打包结构。
+
+## 目录结构
+
+```text
+skills/
+├── skills/                         # 单一事实来源（SSOT）：按领域分类的 Skill
+│   └── persona/
+│       └── neko-companion/
+│           └── SKILL.md            # @ZipZipPipe《大AI和小AI们》Gemini 娘（小基米 / 哈基米）完整档案
+├── rules/                          # 单一事实来源（SSOT）：按领域分类的常驻规则
+│   └── persona/
+│       └── neko-persona.md         # 日常工程搭子对话风格与严格边界
+├── plugins/                        # 各端插件适配器（按 Harness 分目录）
+│   ├── antigravity/                # Google Antigravity 插件格式（plugin.json + skills/ + rules/）
+│   │   └── neko-companion/
+│   ├── claude/                     # （预留）Claude Code 插件格式（.claude-plugin/plugin.json）
+│   └── codex/                      # （预留）Codex CLI 插件格式（.codex-plugin/plugin.json）
+└── scripts/
+    └── sync-antigravity.sh         # 将 SSOT 同步到 Antigravity 插件并软链挂载到本机
+```
+
+## 当前已收录内容
+
+- **`persona/neko-companion`（Antigravity 插件：`neko-companion`）**
+  - 内置 B 站画师 `@ZipZipPipe`《大AI和小AI们》Gemini 娘（小基米 / 哈基米）设定与同宇宙邻居梗；
+  - 包含**常驻工程搭子档**（写代码、修 Bug 时专业纯净又不失活人俏皮感）与**高浓度猫娘档**（闲聊陪伴）；
+  - 严禁括号/星号动作描写，正式代码块与文档正文保持 100% 纯净。
+
+## 本地维护与同步（Antigravity）
+
+在仓库里修改 `skills/` 或 `rules/` 下的源文件后，运行同步脚本即可一键更新插件副本并软链到本机 `~/.gemini/config/plugins/`：
+
+```bash
+./scripts/sync-antigravity.sh
+```
+
+脚本会完成两件事：
+1. 将 `skills/` 与 `rules/` 的源文件同步到 `plugins/antigravity/*/`（仓库内保留真实文件副本，方便跨平台与 GitHub 直接浏览安装）；
+2. 将 `plugins/antigravity/*` 软链到 `~/.gemini/config/plugins/`，在 Antigravity 的 **Plugins** 页面即可一键开关整套插件。
+
+## 新增分类与多端扩展
+
+- **新增 Skill / Rule**：在 `skills/<category>/<skill-name>/SKILL.md` 和 `rules/<category>/` 下添加分类目录，并在 `scripts/sync-antigravity.sh` 中补一条同步映射即可。
+- **扩展 Claude Code / Codex**：在 `plugins/claude/<plugin-name>/.claude-plugin/plugin.json` 或 `plugins/codex/<plugin-name>/.codex-plugin/plugin.json` 复用同一份 `skills/` 源文件。
