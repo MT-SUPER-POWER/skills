@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "windows-computer-use": {
+      "command": "uvx",
+      "args": [
+        "windows-mcp",
+        "serve",
+        "--transport",
+        "stdio",
+        "--exclude-tools",
+        "PowerShell,FileSystem,Registry,Process,Scrape"
+      ],
+      "env": {
+        "ANONYMIZED_TELEMETRY": "false",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}

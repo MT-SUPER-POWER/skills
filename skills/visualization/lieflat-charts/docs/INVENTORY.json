@@ -1,0 +1,212 @@
+{
+  "version": "2.1.0-native-ops",
+  "generated_at": "2026-08-02",
+  "template_count": 76,
+  "ops_count": 28,
+  "file_count": 50,
+  "uncompressed_bytes": 6480026,
+  "original_file_count": 30,
+  "missing_original_files": [],
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 61
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 4563
+    },
+    {
+      "path": "README.md",
+      "bytes": 11031
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 7944
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 1043
+    },
+    {
+      "path": "VERSION",
+      "bytes": 17
+    },
+    {
+      "path": "agents/openai.yaml",
+      "bytes": 728
+    },
+    {
+      "path": "catalog.md",
+      "bytes": 35217
+    },
+    {
+      "path": "docs/ALL_TEMPLATES_GUIDE.md",
+      "bytes": 19950
+    },
+    {
+      "path": "docs/CHANGELOG.md",
+      "bytes": 846
+    },
+    {
+      "path": "docs/EDITORIAL_CATALOG.md",
+      "bytes": 10355
+    },
+    {
+      "path": "docs/EDITORIAL_SKILL.md",
+      "bytes": 20818
+    },
+    {
+      "path": "docs/OPS_CATALOG.md",
+      "bytes": 24448
+    },
+    {
+      "path": "docs/OPS_DESIGN_GUIDE.md",
+      "bytes": 2576
+    },
+    {
+      "path": "docs/OPS_MIGRATION.md",
+      "bytes": 1339
+    },
+    {
+      "path": "docs/OPS_SKILL.md",
+      "bytes": 5232
+    },
+    {
+      "path": "docs/OPS_VALIDATION_LEGACY.md",
+      "bytes": 127
+    },
+    {
+      "path": "docs/assets/glance-motion.gif",
+      "bytes": 234967
+    },
+    {
+      "path": "docs/assets/glance-race-motion.gif",
+      "bytes": 586056
+    },
+    {
+      "path": "docs/assets/glance-stroke-motion.gif",
+      "bytes": 78713
+    },
+    {
+      "path": "docs/assets/glance-wave-motion.gif",
+      "bytes": 44721
+    },
+    {
+      "path": "docs/assets/interactive-motion.gif",
+      "bytes": 2479001
+    },
+    {
+      "path": "docs/assets/preview-basics-01.png",
+      "bytes": 226774
+    },
+    {
+      "path": "docs/assets/preview-basics-02.png",
+      "bytes": 355269
+    },
+    {
+      "path": "docs/assets/preview-glance-01.png",
+      "bytes": 247612
+    },
+    {
+      "path": "docs/assets/preview-glance-02.png",
+      "bytes": 336511
+    },
+    {
+      "path": "docs/assets/preview-glance-03.png",
+      "bytes": 230410
+    },
+    {
+      "path": "docs/assets/preview-lupi-01.png",
+      "bytes": 265190
+    },
+    {
+      "path": "docs/assets/preview-lupi-02.png",
+      "bytes": 340168
+    },
+    {
+      "path": "docs/assets/preview-lupi-03.png",
+      "bytes": 358310
+    },
+    {
+      "path": "docs/assets/preview-ops-01.png",
+      "bytes": 105393
+    },
+    {
+      "path": "docs/assets/preview-ops-02.png",
+      "bytes": 82784
+    },
+    {
+      "path": "docs/assets/preview-ops-03.png",
+      "bytes": 112841
+    },
+    {
+      "path": "examples/README.md",
+      "bytes": 2441
+    },
+    {
+      "path": "examples/lenny-2026-survey.html",
+      "bytes": 23629
+    },
+    {
+      "path": "examples/manifest.json",
+      "bytes": 30365
+    },
+    {
+      "path": "mono-tokens.js",
+      "bytes": 10427
+    },
+    {
+      "path": "scripts/fetch-vendor.mjs",
+      "bytes": 1968
+    },
+    {
+      "path": "scripts/validate.mjs",
+      "bytes": 6800
+    },
+    {
+      "path": "templates/basics-gallery.html",
+      "bytes": 32449
+    },
+    {
+      "path": "templates/big-circular.html",
+      "bytes": 4035
+    },
+    {
+      "path": "templates/big-force.html",
+      "bytes": 4651
+    },
+    {
+      "path": "templates/big-threads.html",
+      "bytes": 7711
+    },
+    {
+      "path": "templates/glance-gallery.html",
+      "bytes": 36830
+    },
+    {
+      "path": "templates/index.html",
+      "bytes": 3566
+    },
+    {
+      "path": "templates/lupi-gallery.html",
+      "bytes": 43906
+    },
+    {
+      "path": "templates/ops-gallery.html",
+      "bytes": 6758
+    },
+    {
+      "path": "templates/ops-native.js",
+      "bytes": 33059
+    },
+    {
+      "path": "vendor/chartjs/README.md",
+      "bytes": 223
+    },
+    {
+      "path": "vendor/echarts/README.md",
+      "bytes": 193
+    }
+  ]
+}

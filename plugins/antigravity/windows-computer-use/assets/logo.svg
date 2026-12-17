@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <mask id="wcu-cutout">
+      <rect width="128" height="128" fill="#FFFFFF" />
+      <path
+        d="M71 57 L71 113 L86 99 L96 118 L107 112 L97 94 L117 94 Z"
+        fill="#000000"
+        stroke="#000000"
+        stroke-width="8"
+        stroke-linejoin="round"
+      />
+    </mask>
+  </defs>
+  <g mask="url(#wcu-cutout)">
+    <rect x="17" y="17" width="44" height="44" rx="6" fill="#38BDF8" />
+    <rect x="67" y="17" width="44" height="44" rx="6" fill="#0EA5E9" />
+    <rect x="17" y="67" width="44" height="44" rx="6" fill="#0284C7" />
+    <rect x="67" y="67" width="44" height="44" rx="6" fill="#2563EB" />
+  </g>
+  <path
+    d="M73 61 L73 108 L85.5 96.5 L94.5 113.5 L102.5 109.5 L93.5 92.5 L110.5 92.5 Z"
+    fill="#FFFFFF"
+    stroke="#0F172A"
+    stroke-width="4"
+    stroke-linejoin="round"
+    paint-order="stroke fill"
+  />
+</svg>

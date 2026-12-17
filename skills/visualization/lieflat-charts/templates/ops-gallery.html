@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lieflat Charts — Ops Native Gallery · 28 张纯 SVG 参考实现</title>
+<style>
+:root{--bg:#F0EFEB;--dark:#1C1C1A;--ink:#1C1C1A;--muted:#8F8E88;--faint:#C6C5BF;--grid:#DEDDD6}
+*{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--ink);padding:40px;-webkit-font-smoothing:antialiased}
+.pagehead{max-width:1400px;margin:0 auto 26px;padding:0 4px}.pagehead h1{font-size:22px;letter-spacing:-.02em;font-weight:800}.pagehead p{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.7;max-width:980px}
+.toolbar{max-width:1400px;margin:0 auto 22px;display:flex;gap:10px;flex-wrap:wrap}.toolbar input,.toolbar select{background:transparent;border:1px dashed #B0AFA9;border-radius:99px;padding:8px 13px;color:var(--ink);font:600 10px Inter,system-ui;letter-spacing:.04em;outline:none}.toolbar input{min-width:280px}.toolbar button{background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:8px 14px;font:700 10px Inter,system-ui;letter-spacing:.06em;cursor:pointer}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1400px;margin:0 auto}.card{background:var(--bg);border-radius:24px;padding:28px 28px 20px;scroll-margin-top:20px}.card.hide{display:none}.card.wide{grid-column:1/-1}.badge{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.08em;padding:3px 10px;border-radius:99px;margin-bottom:10px;border:1px dashed #B0AFA9;color:var(--muted)}
+h2{font-weight:700;font-size:16.5px;letter-spacing:-.02em;margin-bottom:3px}.sub{font-size:11.5px;color:var(--muted);margin-bottom:14px}.src{font-size:9.5px;color:var(--faint);margin-top:10px;letter-spacing:.08em;font-weight:500}.chart{width:100%;min-height:300px}.chart svg{width:100%;height:300px;display:block}.chart svg text{font-family:Inter,ui-sans-serif,system-ui,sans-serif}.notes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px;padding-top:10px;border-top:1px solid var(--grid);font-size:10px;line-height:1.6;color:var(--muted)}.notes b{display:block;color:var(--ink);font-size:8px;letter-spacing:.1em;margin-bottom:3px}
+.metric-grid{height:300px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:20px 8px}.metric{border:1px solid var(--grid);border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:center;gap:6px}.metric.warn{border-style:dashed;border-width:1.5px}.metric.bad{border:2px solid var(--ink)}.metric span{font-size:8px;letter-spacing:.09em;color:var(--muted);font-weight:700}.metric strong{font-size:25px;letter-spacing:-.04em}.metric small{font-size:9px;color:var(--muted)}
+.table-wrap{height:300px;display:flex;align-items:center;overflow:auto}.table-wrap table{width:100%;border-collapse:collapse;font-size:10px}.table-wrap th{text-align:left;color:var(--muted);font-size:8px;letter-spacing:.08em;padding:9px 8px;border-bottom:1px solid var(--ink)}.table-wrap td{padding:10px 8px;border-bottom:1px solid var(--grid)}.table-wrap tr.bad{font-weight:700;border-left:3px solid var(--ink)}.table-wrap tr.warn{border-left:1px dashed var(--ink)}.state{font-size:8px;letter-spacing:.08em}
+.empty{display:none;max-width:1400px;margin:40px auto;color:var(--muted);font-size:12px}.foot{max-width:1400px;margin:28px auto 0;color:var(--muted);font-size:10px;line-height:1.7}.chart [title]{cursor:help}.chart svg *{transition:opacity .15s ease}.chart svg:hover path,.chart svg:hover circle,.chart svg:hover rect{ }
+@media(max-width:860px){body{padding:20px}.grid2{grid-template-columns:1fr}.card.wide{grid-column:auto}.notes{grid-template-columns:1fr}.metric-grid{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="pagehead"><h1>Ops Native（O1–O28）· 纯 SVG / HTML 参考实现</h1><p>延续原 Lieflat 的米白纸面、黑灰发丝线、单位可数和编辑式注释。新增图表不使用 ECharts、Chart.js 或其他图表库；多系列靠线型、符号、实心/空心、深浅和直接标签区分。</p></div>
+<div class="toolbar"><input id="search" type="search" placeholder="搜索 O17、多系列、SLO、关系、矩形树…"><select id="family"><option value="">全部类型</option><option>STATUS</option><option>LINE</option><option>BAR</option><option>DISTRIBUTION</option><option>RELATION</option><option>HIERARCHY</option></select><button id="reset">重置</button></div>
+<div id="grid" class="grid2"></div><div id="empty" class="empty">没有匹配的图表。</div>
+<div class="foot">每张卡片均可直接复制对应 DOM 与 `ops-native.js` 渲染函数。所有数据在脚本底部的 `examples` 数组中，替换数据无需构建工具。</div>
+<script src="ops-native.js"></script>
+<script>
+(()=>{const api=window.LieflatOpsNative,grid=document.getElementById('grid'),search=document.getElementById('search'),family=document.getElementById('family'),empty=document.getElementById('empty');
+const familyOf=ex=>/Overview|Threshold|Capacity|SLO|State|Table/.test(ex.title)?'STATUS':/Line|Percentile|Range|Series|Multiples|Event/.test(ex.title)?'LINE':/Bar|Breakdown|Histogram/.test(ex.title)?'BAR':/Heatmap|Scatter/.test(ex.title)?'DISTRIBUTION':/Graph|Dependency|Relationship/.test(ex.title)?'RELATION':'HIERARCHY';
+grid.innerHTML=api.examples.map((ex,i)=>`<article class="card" id="chart-${ex.id.toLowerCase()}" data-i="${i}" data-family="${familyOf(ex)}" data-search="${[ex.id,ex.title,ex.badge,ex.sub,ex.scene,ex.advice].join(' ').toLowerCase()}"><span class="badge">${ex.badge}</span><h2>${ex.title}</h2><div class="sub">${ex.sub}</div><div class="chart"></div><div class="src">${ex.src}</div><div class="notes"><div><b>使用场景</b>${ex.scene}</div><div><b>使用建议</b>${ex.advice}</div></div></article>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const c=e.target;if(!c.dataset.done){api.renderExample(api.examples[+c.dataset.i],c.querySelector('.chart'));c.dataset.done='1'}io.unobserve(c)}}),{rootMargin:'250px'});document.querySelectorAll('.card').forEach(c=>io.observe(c));
+function apply(){const q=search.value.trim().toLowerCase(),f=family.value;let n=0;document.querySelectorAll('.card').forEach(c=>{const show=(!q||c.dataset.search.includes(q))&&(!f||c.dataset.family===f);c.classList.toggle('hide',!show);if(show)n++});empty.style.display=n?'none':'block'}search.addEventListener('input',apply);family.addEventListener('change',apply);document.getElementById('reset').addEventListener('click',()=>{search.value='';family.value='';apply()});
+})();
+</script>
+</body></html>

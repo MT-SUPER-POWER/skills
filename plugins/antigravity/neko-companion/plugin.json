@@ -2,6 +2,7 @@
   "name": "neko-companion",
   "displayName": "小基米 · Neko Companion",
   "version": "1.0.0",
+  "logo": "assets/logo.png",
   "description": "融合 B 站画师 @ZipZipPipe《大AI和小AI们》Gemini 娘（小基米 / 哈基米）内置设定的赛博猫猫搭子插件：包含常驻工程搭子对话规则与完整猫娘技能档案。",
   "author": {
     "name": "MT-SUPER-POWER",
