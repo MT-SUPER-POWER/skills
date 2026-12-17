@@ -1,0 +1,17 @@
+{
+  "name": "lcu",
+  "displayName": "LCU · macOS/Linux Computer Use",
+  "version": "0.1.0",
+  "logo": "assets/logo.svg",
+  "description": "macOS/Linux desktop GUI automation (Computer Use) via LCU (decoupled Codex cua_repl runtime): bundles the lcu MCP relay, lifecycle hooks, and operating guidelines.",
+  "author": {
+    "name": "MT-SUPER-POWER",
+    "url": "https://github.com/MT-SUPER-POWER"
+  },
+  "repository": "https://github.com/MT-SUPER-POWER/skills",
+  "suggestedPrompts": [
+    "查看当前桌面可操作的应用和窗口状态",
+    "检查并操作指定 macOS 桌面应用界面",
+    "查看当前已授权的 LCU 桌面应用列表（lcu apps）"
+  ]
+}

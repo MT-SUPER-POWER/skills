@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <mask id="lcu-cutout">
+      <rect width="128" height="128" fill="#FFFFFF" />
+      <path
+        d="M71 57 L71 113 L86 99 L96 118 L107 112 L97 94 L117 94 Z"
+        fill="#000000"
+        stroke="#000000"
+        stroke-width="8"
+        stroke-linejoin="round"
+      />
+    </mask>
+  </defs>
+  <g mask="url(#lcu-cutout)">
+    <rect x="16" y="18" width="96" height="84" rx="14" fill="#1E293B" stroke="#38BDF8" stroke-width="4" />
+    <path d="M18 32 C18 24.268 24.268 18 32 18 H96 C103.732 18 110 24.268 110 32 V42 H18 V32 Z" fill="#0F172A" />
+    <circle cx="32" cy="30" r="4" fill="#FB7185" />
+    <circle cx="45" cy="30" r="4" fill="#FBBF24" />
+    <circle cx="58" cy="30" r="4" fill="#34D399" />
+    <rect x="30" y="54" width="38" height="10" rx="5" fill="#38BDF8" />
+    <rect x="30" y="72" width="52" height="10" rx="5" fill="#64748B" />
+  </g>
+  <path
+    d="M73 61 L73 108 L85.5 96.5 L94.5 113.5 L102.5 109.5 L93.5 92.5 L110.5 92.5 Z"
+    fill="#FFFFFF"
+    stroke="#0F172A"
+    stroke-width="4"
+    stroke-linejoin="round"
+    paint-order="stroke fill"
+  />
+</svg>

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "lcu": {
+      "command": "/bin/sh",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/lcu-mcp.sh"
+      ],
+      "timeoutSeconds": 3600
+    }
+  }
+}
