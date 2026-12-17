@@ -10,9 +10,14 @@ skills/
 │   ├── desktop/
 │   │   └── windows-computer-use/
 │   │       └── SKILL.md            # Windows 桌面 GUI 视觉检查与 UIA 操作规范
-│   └── persona/
-│       └── neko-companion/
-│           └── SKILL.md            # @ZipZipPipe《大AI和小AI们》Gemini 娘（小基米 / 哈基米）完整档案
+│   ├── persona/
+│   │   └── neko-companion/
+│   │       └── SKILL.md            # @ZipZipPipe《大AI和小AI们》Gemini 娘（小基米 / 哈基米）完整档案
+│   ├── visualization/
+│   │   ├── lieflat-charts/         # 76 张模板图表生成（48 Editorial + 28 Ops/原生 SVG）
+│   │   └── show-me/                # 伪代码、调用链与轻量可视化解释说明
+│   └── workflow/
+│       └── git-conventions/        # Conventional Commits 规范与会话级安全提交约束
 ├── rules/                          # 单一事实来源（SSOT）：按领域分类的常驻规则
 │   └── persona/
 │       └── neko-persona.md         # 日常工程搭子对话风格与严格边界
@@ -36,6 +41,12 @@ skills/
   - 基于 `CursorTouch/Windows-MCP` 封装的 Windows 桌面自动化（Computer Use）插件；
   - 默认排除 `PowerShell`、`FileSystem`、`Registry`、`Process`、`Scrape`，保留 15 个纯桌面 GUI 与 UIA 工具；
   - 内置 UIA `Snapshot` 优先交互流与敏感界面安全边界约束。
+- **`workflow/git-conventions`**
+  - 规范 Conventional Commits 提交格式与结构化正文，约束会话级精准暂存与防破坏性 Git 默认原则。
+- **`visualization/show-me`**
+  - 用伪代码、控制流树、组件结构图和精简 HTML 可视化工件直观讲清复杂方案，减轻纯文字阅读负担。
+- **`visualization/lieflat-charts`**
+  - 保留 48 张 Lieflat Editorial/Glance/Basics/Interactive 模板并扩展 28 张 Ops/原生 SVG 模板，支持数据叙事与运维监控可视化生成。
 
 ## 本地维护与同步（Antigravity）
 
@@ -55,3 +66,9 @@ skills/
 
 - **新增 Skill / Rule**：在 `skills/<category>/<skill-name>/SKILL.md` 和 `rules/<category>/` 下添加分类目录，并在 `scripts/sync-antigravity.sh` 中补一条同步映射即可。
 - **扩展 Claude Code / Codex**：在 `plugins/claude/<plugin-name>/.claude-plugin/plugin.json` 或 `plugins/codex/<plugin-name>/.codex-plugin/plugin.json` 复用同一份 `skills/` 源文件。
+
+## TODO
+
+- 新增 UML、架构 Design 的图到 lieflat-chart，提供更多的图模板，方便其他的 skills 使用。
+- /show-me 主要的 idea 就是减少文字阅读带来的负担，希望能通过伪代码，图形的方式，让 Agent 的 idea 和我们对接
+  - 所以，我希望能够完善 /lieflat-chart 的图模板，接入一些适合 /show-me 的绘图

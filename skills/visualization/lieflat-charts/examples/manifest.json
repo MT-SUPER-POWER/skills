@@ -1,0 +1,762 @@
+[
+  {
+    "id": "G1",
+    "name": "Range Capsules",
+    "family": "Glance",
+    "contract": "每天一个区间（min–max）的日序列",
+    "scene": "周报 dashboard",
+    "advice": "适合每个时间点都有 min/max 的区间；不要用它代替单值趋势。",
+    "example": "templates/glance-gallery.html · 搜索卡内标题 “Daily active range”",
+    "engine": "Chart.js*"
+  },
+  {
+    "id": "G2",
+    "name": "Petal Rose",
+    "family": "Glance",
+    "contract": "单变量分类计数，≤8 类且近似等分",
+    "scene": "门面/封面",
+    "advice": "仅在类别接近等分且不超过 8 类时使用；差异悬殊改用条形图。",
+    "example": "templates/glance-gallery.html · 搜索卡内标题 “How releases made us feel”",
+    "engine": "ECharts（暗卡）"
+  },
+  {
+    "id": "G3",
+    "name": "Chunky Bars",
+    "family": "Glance",
+    "contract": "少类目排名比较（≤6）",
+    "scene": "周报 dashboard",
+    "advice": "快速排名最多 6 类；长标签改横向，并直接标值。",
+    "example": "templates/glance-gallery.html · 搜索卡内标题 “Revenue by plan”",
+    "engine": "Chart.js*"
+  },
+  {
+    "id": "G4",
+    "name": "Dot Waffle",
+    "family": "Glance",
+    "contract": "100% 构成（占比）",
+    "scene": "通用，饼图的默认替代",
+    "advice": "仅用于单时点且加总为 100% 的构成；类别多于 8 个改用条形图。",
+    "example": "templates/glance-gallery.html · 搜索卡内标题 “Where sign-ups come from”",
+    "engine": "手写 SVG"
+  },
+  {
+    "id": "G5",
+    "name": "Pictorial Bar",
+    "family": "Glance",
+    "contract": "逐年计数（一个符号=固定数量）",
+    "scene": "对外故事页",
+    "advice": "一个图标必须代表固定真实数量；不要用装饰图标伪造密度。",
+    "example": "templates/glance-gallery.html · 搜索卡内标题 “Trees planted, year by year”",
+    "engine": "ECharts"
+  },
+  {
+    "id": "G6",
+    "name": "Circular Graph（小）",
+    "family": "Glance",
+    "contract": "网络，≤12 节点",
+    "scene": "快速示意",
+    "advice": "小网络不超过 12 节点；节点更多改 B1/O23。",
+    "example": "templates/glance-gallery.html · 搜索卡内标题 “Who works with whom”",
+    "engine": "ECharts（暗卡）"
+  },
+  {
+    "id": "G7",
+    "name": "Tree LR",
+    "family": "Glance",
+    "contract": "层级结构（2–3 层）",
+    "scene": "产品目录/架构页",
+    "advice": "层级控制在 2–3 层；层级深且需要占比时改 O26/O28。",
+    "example": "templates/glance-gallery.html · 搜索卡内标题 “Everything the platform ships”",
+    "engine": "ECharts"
+  },
+  {
+    "id": "G8",
+    "name": "Rainfall Dual Area",
+    "family": "Glance",
+    "contract": "双序列因果（投入 vs 产出）",
+    "scene": "增长复盘",
+    "advice": "两条序列只能表达同步或关联，不直接宣称因果。",
+    "example": "templates/glance-gallery.html · 搜索卡内标题 “Campaigns rain down”",
+    "engine": "ECharts"
+  },
+  {
+    "id": "G9",
+    "name": "Scatter Morph",
+    "family": "Glance",
+    "contract": "同一实体集的三个维度轮播",
+    "scene": "短视频/演示",
+    "advice": "适合演示同一实体集的多视角切换；监控页默认不用动画。",
+    "example": "templates/glance-gallery.html · 搜索卡内标题 “One dataset, three views”",
+    "engine": "ECharts universalTransition"
+  },
+  {
+    "id": "G10",
+    "name": "Diverging Bar",
+    "family": "Glance",
+    "contract": "有正负的分类数值",
+    "scene": "周报 dashboard",
+    "advice": "突出零线并明确正负语义；绝对值比较不要伪装成差值。",
+    "example": "templates/glance-gallery.html · 搜索卡内标题 “Where we gained, where we bled”",
+    "engine": "ECharts"
+  },
+  {
+    "id": "G11",
+    "name": "Force Graph（小）",
+    "family": "Glance",
+    "contract": "中心+卫星网络，≤15 节点",
+    "scene": "快速示意，可拖",
+    "advice": "中心+卫星不超过 15 节点；需要逐节点查数改 B2/O23。",
+    "example": "templates/glance-gallery.html · 搜索卡内标题 “Integrations, pulled into orbit”",
+    "engine": "ECharts（暗卡）"
+  },
+  {
+    "id": "G12",
+    "name": "Stagger Wave",
+    "family": "Glance",
+    "contract": "多类目分布（30–60 根）",
+    "scene": "短视频入场",
+    "advice": "用于 30–60 类整体分布和入场演示；精确比较改排序条形图。",
+    "example": "templates/glance-gallery.html · 搜索卡内标题 “Fifty markets, one wave”",
+    "engine": "ECharts"
+  },
+  {
+    "id": "G13",
+    "name": "Big Slice (Custom Pie)",
+    "family": "Glance",
+    "contract": "双编码：占比(角)×强度(径)",
+    "scene": "产品分析",
+    "advice": "角度与半径必须分别对应两个有意义变量；只有一个变量时降级。",
+    "example": "templates/glance-gallery.html · 搜索卡内标题 “Big slice, deep engagement”",
+    "engine": "ECharts custom"
+  },
+  {
+    "id": "G14",
+    "name": "Single Axis",
+    "family": "Glance",
+    "contract": "星期×小时×量（punch card 数据）",
+    "scene": "支持/运维周报",
+    "advice": "星期×小时负载适合周期模式；需要延迟 bucket 改 O9。",
+    "example": "templates/glance-gallery.html · 搜索卡内标题 “Support load, day by day”",
+    "engine": "ECharts"
+  },
+  {
+    "id": "G15",
+    "name": "Jitter Strip",
+    "family": "Glance",
+    "contract": "分组分布，逐条记录（几百点）",
+    "scene": "SRE/工单分析",
+    "advice": "逐记录分布适合几十到几百点；点多时降透明度并标异常。",
+    "example": "templates/glance-gallery.html · 搜索卡内标题 “Response times, spread out”",
+    "engine": "ECharts"
+  },
+  {
+    "id": "G16",
+    "name": "Bar Race",
+    "family": "Glance",
+    "contract": "排名随时间演变",
+    "scene": "短视频",
+    "advice": "只用于排名随时间变化的演示；正式监控优先静态趋势和 TopN。",
+    "example": "templates/glance-gallery.html · 搜索卡内标题 “Eight products race”",
+    "engine": "ECharts realtimeSort"
+  },
+  {
+    "id": "G17",
+    "name": "Dynamic Stream",
+    "family": "Glance",
+    "contract": "实时滚动序列",
+    "scene": "直播/大屏",
+    "advice": "仅用于实时大屏；必须控制刷新频率和历史窗口。",
+    "example": "templates/glance-gallery.html · 搜索卡内标题 “Concurrent users, streaming”",
+    "engine": "ECharts"
+  },
+  {
+    "id": "G18",
+    "name": "Draw-in + Counter",
+    "family": "Glance",
+    "contract": "累计增长（一条线+一个大数）",
+    "scene": "短视频/汇报开场",
+    "advice": "适合累计指标和大数开场；普通速率趋势改 O2。",
+    "example": "templates/glance-gallery.html · 搜索卡内标题 “H1 revenue, drawn in one stroke”",
+    "engine": "ECharts"
+  },
+  {
+    "id": "L1",
+    "name": "Launch Fan",
+    "family": "Lupi Editorial",
+    "contract": "多实体各带出生时间+当前规模",
+    "scene": "年报/故事页",
+    "advice": "实体需同时具有开始时间与当前规模；没有时间维度不要硬套扇形。",
+    "example": "templates/lupi-gallery.html · 搜索卡内标题 “Twelve features, fanned out”",
+    "engine": "SVG"
+  },
+  {
+    "id": "L2",
+    "name": "Dot Cascade",
+    "family": "Lupi Editorial",
+    "contract": "排名比较，可数单位（unit chart）",
+    "scene": "年报/故事页",
+    "advice": "每个点应对应真实单位；类目名称长时改 F5。",
+    "example": "templates/lupi-gallery.html · 搜索卡内标题 “What breaks, stacked and ranked”",
+    "engine": "SVG（暗卡）"
+  },
+  {
+    "id": "L3",
+    "name": "Barcode Lollipop",
+    "family": "Lupi Editorial",
+    "contract": "每天一个读数的日序列（90 天级）",
+    "scene": "年报/故事页（配文字栏）",
+    "advice": "适合约 60–90 天密集日序列；短序列改 F2。",
+    "example": "templates/lupi-gallery.html · 搜索卡内标题 “Ninety days as a barcode”",
+    "engine": "SVG（通栏）"
+  },
+  {
+    "id": "L4",
+    "name": "Arc Matrix",
+    "family": "Lupi Editorial",
+    "contract": "分类×分类+量，小数据（≤100 格）",
+    "scene": "轻量矩阵",
+    "advice": "矩阵不超过约 100 格；维度更多时使用筛选或热力图。",
+    "example": "templates/lupi-gallery.html · 搜索卡内标题 “Eight products land in twelve cities”",
+    "engine": "SVG"
+  },
+  {
+    "id": "L5",
+    "name": "Radial Convergence",
+    "family": "Lupi Editorial",
+    "contract": "多对一归属，不丢明细（≤60 条）",
+    "scene": "海报/封面",
+    "advice": "强调多记录向少数主题汇聚；需要逐条名单改 L12。",
+    "example": "templates/lupi-gallery.html · 搜索卡内标题 “48 requests pull toward five themes”",
+    "engine": "SVG"
+  },
+  {
+    "id": "L6",
+    "name": "Cluster Field",
+    "family": "Lupi Editorial",
+    "contract": "中心+卫星网络，海报版",
+    "scene": "海报/封面（认形不查数）",
+    "advice": "只适合认结构的海报网络；需要查数、拖拽或影响分析改关系图。",
+    "example": "templates/lupi-gallery.html · 搜索卡内标题 “The contributor field”",
+    "engine": "SVG（通栏）"
+  },
+  {
+    "id": "L7",
+    "name": "Brand Spectrum",
+    "family": "Lupi Editorial",
+    "contract": "双极量表（两端都是合法位置）+ 竞品对照",
+    "scene": "品牌调研报告",
+    "advice": "仅用于双极量表，两端都必须是合法语义；单极评分不要使用。",
+    "example": "templates/lupi-gallery.html · 搜索卡内标题 “Where the brand sits”",
+    "engine": "SVG"
+  },
+  {
+    "id": "L8",
+    "name": "Dotty Matrix",
+    "family": "Lupi Editorial",
+    "contract": "多组×网格×量，等距堆叠",
+    "scene": "封面/海报（装饰强）",
+    "advice": "装饰性强，适合海报；需要精确比较改 F5/O11。",
+    "example": "templates/lupi-gallery.html · 搜索卡内标题 “Four squads, stacked in space”",
+    "engine": "SVG"
+  },
+  {
+    "id": "L9",
+    "name": "Bubble Almanac",
+    "family": "Lupi Editorial",
+    "contract": "分类×年份+量+状态，大跨度（手绘 blob）",
+    "scene": "年报（带旁注/大事记）",
+    "advice": "适合跨年份、状态和大事记的年鉴；数据薄时改 L4。",
+    "example": "templates/lupi-gallery.html · 搜索卡内标题 “Eight years of tickets, one almanac”",
+    "engine": "SVG（通栏）"
+  },
+  {
+    "id": "L10",
+    "name": "Radial Patchwork",
+    "family": "Lupi Editorial",
+    "contract": "逐事件叠加：时刻(角)×规模(径)，透明度=密度",
+    "scene": "年报/故事页",
+    "advice": "一天内事件时刻与规模叠加；事件过密时先聚合。",
+    "example": "templates/lupi-gallery.html · 搜索卡内标题 “A quarter of deploys, overlaid”",
+    "engine": "SVG"
+  },
+  {
+    "id": "L11",
+    "name": "Trend Lineage",
+    "family": "Lupi Editorial",
+    "contract": "事件序列生命史（首发/重做/休眠/存活）",
+    "scene": "产品复盘",
+    "advice": "用于首发、暂停、重做、恢复等生命周期；普通连续趋势改折线。",
+    "example": "templates/lupi-gallery.html · 搜索卡内标题 “Features rise, fall, come back”",
+    "engine": "SVG"
+  },
+  {
+    "id": "L12",
+    "name": "Type Colonnade",
+    "family": "Lupi Editorial",
+    "contract": "多对一归属+逐条名单（≤50 条）",
+    "scene": "治理/审计报告",
+    "advice": "用于多对一归属且必须保留名单；只看整体形态改 L5。",
+    "example": "templates/lupi-gallery.html · 搜索卡内标题 “Forty-four repos, ten owners”",
+    "engine": "SVG"
+  },
+  {
+    "id": "L13",
+    "name": "Hourglass Stream",
+    "family": "Lupi Editorial",
+    "contract": "分阶段递减人数（漏斗）",
+    "scene": "年报/故事页",
+    "advice": "阶段必须有顺序且逐步流失；非漏斗流程不要使用。",
+    "example": "templates/lupi-gallery.html · 搜索卡内标题 “The funnel, poured”",
+    "engine": "SVG"
+  },
+  {
+    "id": "L14",
+    "name": "Hundred Field",
+    "family": "Lupi Editorial",
+    "contract": "100% 构成（占比），≤6 类小数据",
+    "scene": "年报/故事页",
+    "advice": "构成必须合计约 100%，类别不超过 6；多选题改 L15。",
+    "example": "templates/lupi-gallery.html · 搜索卡内标题 “A hundred of us, four minds”",
+    "engine": "SVG"
+  },
+  {
+    "id": "L15",
+    "name": "Ballot Tally",
+    "family": "Lupi Editorial",
+    "contract": "多选题百分比（各项独立 0–100），≤6 项",
+    "scene": "年报/故事页",
+    "advice": "每项是独立多选百分比，可合计超过 100%；不要误当构成图。",
+    "example": "templates/lupi-gallery.html · 搜索卡内标题 “What they fear, tick by tick”",
+    "engine": "SVG"
+  },
+  {
+    "id": "F1",
+    "name": "Rung Bars",
+    "family": "Lupi Basics",
+    "contract": "少类目比较（≤8），单位可数",
+    "scene": "年报/故事页",
+    "advice": "少类目纵向比较，类目不超过 8；中文长标签优先 F5。",
+    "example": "templates/basics-gallery.html · 搜索卡内标题 “Revenue by plan, rung by rung”",
+    "engine": "SVG"
+  },
+  {
+    "id": "F2",
+    "name": "Hairline Line",
+    "family": "Lupi Basics",
+    "contract": "日序列（≤30 天，逐日读数）",
+    "scene": "年报/故事页",
+    "advice": "适合不超过 30 天逐日读数；更长序列改 F3/L3。",
+    "example": "templates/basics-gallery.html · 搜索卡内标题 “Thirty days of sign-ups”",
+    "engine": "SVG"
+  },
+  {
+    "id": "F3",
+    "name": "Hairline Area",
+    "family": "Lupi Basics",
+    "contract": "日序列（30–60 天，看形态）",
+    "scene": "年报/故事页",
+    "advice": "适合 30–60 天整体趋势形态；不要用面积暗示不可加总的累计量。",
+    "example": "templates/basics-gallery.html · 搜索卡内标题 “Concurrent users, filled with days”",
+    "engine": "SVG"
+  },
+  {
+    "id": "F4",
+    "name": "Tick Donut",
+    "family": "Lupi Basics",
+    "contract": "100% 构成（≤6 段）",
+    "scene": "年报/故事页",
+    "advice": "仅用于不超过 6 类的 100% 构成；精确排名改条形图。",
+    "example": "templates/basics-gallery.html · 搜索卡内标题 “Where the traffic comes from”",
+    "engine": "SVG"
+  },
+  {
+    "id": "F5",
+    "name": "Tick Rows",
+    "family": "Lupi Basics",
+    "contract": "横向排名比较，单位可数（≤8 行）",
+    "scene": "年报/故事页",
+    "advice": "横向排名适合长标签；保持降序并写明一格代表什么。",
+    "example": "templates/basics-gallery.html · 搜索卡内标题 “Six teams, shipped and counted”",
+    "engine": "SVG"
+  },
+  {
+    "id": "F6",
+    "name": "Paired Rungs",
+    "family": "Lupi Basics",
+    "contract": "分组对比（每类 2 系列，如今昔）",
+    "scene": "年报/复盘",
+    "advice": "每类只有两组可比较值；系列更多改 O19。",
+    "example": "templates/basics-gallery.html · 搜索卡内标题 “This year against last, plan by plan”",
+    "engine": "SVG"
+  },
+  {
+    "id": "F7",
+    "name": "Stacked Rungs",
+    "family": "Lupi Basics",
+    "contract": "堆叠构成（≤4 类 × ≤3 段）",
+    "scene": "年报/复盘",
+    "advice": "只堆叠可加总部分，系列不超过 3；百分位等不可堆叠。",
+    "example": "templates/basics-gallery.html · 搜索卡内标题 “Where each region's revenue sits”",
+    "engine": "SVG"
+  },
+  {
+    "id": "F8",
+    "name": "Plumb Scatter",
+    "family": "Lupi Basics",
+    "contract": "二维散点（≤20 点）",
+    "scene": "产品分析",
+    "advice": "二维连续变量不超过约 20 点；相关不等于因果。",
+    "example": "templates/basics-gallery.html · 搜索卡内标题 “Price against satisfaction”",
+    "engine": "SVG"
+  },
+  {
+    "id": "F9",
+    "name": "Rung Waterfall",
+    "family": "Lupi Basics",
+    "contract": "瀑布 / 增减分解（≤6 级）",
+    "scene": "财务/复盘",
+    "advice": "增减项必须能解释最终总量；级数控制在 6 以内。",
+    "example": "templates/basics-gallery.html · 搜索卡内标题 “From gross to net, step by step”",
+    "engine": "SVG"
+  },
+  {
+    "id": "F10",
+    "name": "Dot Heat",
+    "family": "Lupi Basics",
+    "contract": "星期×小时×量（小热力）",
+    "scene": "支持/运维",
+    "advice": "小型星期×小时热力；大规模 bucket 或时序改 O9。",
+    "example": "templates/basics-gallery.html · 搜索卡内标题 “When support gets loud”",
+    "engine": "SVG"
+  },
+  {
+    "id": "F11",
+    "name": "Tick Gauge",
+    "family": "Lupi Basics",
+    "contract": "单值进度（0–100%）",
+    "scene": "汇报开场",
+    "advice": "只表示单个 0–100% 目标；没有真实上限时不要使用。",
+    "example": "templates/basics-gallery.html · 搜索卡内标题 “How far to the quarter's goal”",
+    "engine": "SVG"
+  },
+  {
+    "id": "F12",
+    "name": "Dumbbell Queue",
+    "family": "Lupi Basics",
+    "contract": "类目级前后对比（≤6 类，串珠=真单位）",
+    "scene": "年报/复盘",
+    "advice": "适合不超过 6 类的前后对比；重点是变化方向与距离。",
+    "example": "templates/basics-gallery.html · 搜索卡内标题 “Onboarding, before and after”",
+    "engine": "SVG"
+  },
+  {
+    "id": "B1",
+    "name": "Circular",
+    "family": "Interactive",
+    "contract": "网络 60 节点环形弦膜",
+    "scene": "节点 >15 的关系数据",
+    "advice": "适合 15 个以上的环形关系网络；需要力导拖拽改 B2。",
+    "example": "templates/big-circular.html",
+    "engine": "ECharts / SVG"
+  },
+  {
+    "id": "B2",
+    "name": "Force",
+    "family": "Interactive",
+    "contract": "网络 180 节点力导向星系",
+    "scene": "大网络要逐节点查",
+    "advice": "适合数十到约 180 节点的探索；超过规模先聚合并提供筛选。",
+    "example": "templates/big-force.html",
+    "engine": "ECharts / SVG"
+  },
+  {
+    "id": "B3",
+    "name": "Threads",
+    "family": "Interactive",
+    "contract": "三段路径 100+ 条丝线",
+    "scene": "多段流向要逐路径查",
+    "advice": "适合 100 条以上多阶段路径；路径需有一致阶段语义。",
+    "example": "templates/big-threads.html",
+    "engine": "ECharts / SVG"
+  },
+  {
+    "id": "O1",
+    "name": "Service Overview",
+    "family": "状态与告警",
+    "contract": "4–8 个当前值；包含单位、状态、趋势和更新时间",
+    "scene": "服务首页、值班总览、后端业务概览",
+    "advice": "首屏只保留可操作指标；异常按严重度排序；必须区分 0 与 NO DATA。",
+    "example": "templates/ops-gallery.html#chart-o1",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O2",
+    "name": "Rate Time Series",
+    "family": "折线图",
+    "contract": "单个或少量随时间变化的速率，如 req/s、rows/s、bytes/s",
+    "scene": "请求量、吞吐、消费速率、写入速率",
+    "advice": "Counter 先 rate/increase；默认不平滑；保留真实峰值。",
+    "example": "templates/ops-gallery.html#chart-o2",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O3",
+    "name": "Error Rate Threshold",
+    "family": "状态与告警",
+    "contract": "0–100% 时间序列，带 warning/critical 阈值",
+    "scene": "5xx、失败率、超时率、丢弃率",
+    "advice": "阈值必须来自告警规则或 SLO；分子分母标签必须对齐。",
+    "example": "templates/ops-gallery.html#chart-o3",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O4",
+    "name": "Latency Percentiles",
+    "family": "折线图",
+    "contract": "同一时间轴上的 p50/p95/p99",
+    "scene": "API、数据库、队列、任务执行延迟",
+    "advice": "p99 最粗、p95 次之、p50 最细；同单位同轴；tooltip 按值排序。",
+    "example": "templates/ops-gallery.html#chart-o4",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O5",
+    "name": "Saturation & Capacity",
+    "family": "状态与告警",
+    "contract": "使用率、队列深度、连接数或资源值，并带容量线",
+    "scene": "CPU、内存、连接池、磁盘、线程池、队列",
+    "advice": "显示当前、峰值和剩余容量；容量未知时不要伪造 100% 上限。",
+    "example": "templates/ops-gallery.html#chart-o5",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O6",
+    "name": "Range Band",
+    "family": "折线图",
+    "contract": "每个时间点 min/max，可选平均值",
+    "scene": "副本差异、延迟波动、分片不均、实例漂移",
+    "advice": "范围带低透明度，平均线清晰；tooltip 同时显示 min/avg/max。",
+    "example": "templates/ops-gallery.html#chart-o6",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O7",
+    "name": "SLO Burn Rate",
+    "family": "状态与告警",
+    "contract": "错误预算燃烧率，包含 1×、2×、14.4× 等阈值",
+    "scene": "SLO、错误预算、告警解释",
+    "advice": "短窗口与长窗口上下对齐；写明 SLO 目标、窗口和剩余预算。",
+    "example": "templates/ops-gallery.html#chart-o7",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O8",
+    "name": "Event-Annotated Series",
+    "family": "折线图",
+    "contract": "时间序列叠加发布、扩容、故障、配置变更事件",
+    "scene": "发布关联、事故复盘、容量变更验证",
+    "advice": "事件用细竖线和短标签；默认只显示关键事件。",
+    "example": "templates/ops-gallery.html#chart-o8",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O9",
+    "name": "Latency / Traffic Heatmap",
+    "family": "分布",
+    "contract": "时间 × bucket/小时 × 数量或密度",
+    "scene": "延迟分布、请求高峰、队列等待、星期×小时负载",
+    "advice": "色阶按数量或密度；零值与无数据不同显示；bucket 单位清楚。",
+    "example": "templates/ops-gallery.html#chart-o9",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O10",
+    "name": "State Timeline",
+    "family": "状态与告警",
+    "contract": "实体 × 时间 × 离散状态",
+    "scene": "Pod 状态、任务阶段、实例健康、Leader 变更",
+    "advice": "状态颜色固定且配文字；按异常持续时间或最近异常排序。",
+    "example": "templates/ops-gallery.html#chart-o10",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O11",
+    "name": "Top N Horizontal Bars",
+    "family": "柱状图",
+    "contract": "分类 + 当前值，默认降序",
+    "scene": "Top 接口、错误码、慢 SQL、租户、实例",
+    "advice": "保留 Other 或标注覆盖率；长标签横向；显示值与单位。",
+    "example": "templates/ops-gallery.html#chart-o11",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O12",
+    "name": "Stacked Breakdown",
+    "family": "柱状图",
+    "contract": "时间/分类 × 可加总组成部分",
+    "scene": "状态码构成、队列来源、流量来源、错误类型",
+    "advice": "总量用普通堆叠，比例用 100% 堆叠；系列顺序稳定。",
+    "example": "templates/ops-gallery.html#chart-o12",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O13",
+    "name": "Histogram",
+    "family": "分布",
+    "contract": "数值 bucket + count",
+    "scene": "延迟、大小、耗时、批量大小分布",
+    "advice": "bucket 边界有业务含义；长尾用对数轴时必须明确标注。",
+    "example": "templates/ops-gallery.html#chart-o13",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O14",
+    "name": "Correlation Scatter",
+    "family": "分布",
+    "contract": "每条记录两个连续变量，可带实体和分组",
+    "scene": "CPU 与延迟、QPS 与错误率、数据量与耗时",
+    "advice": "点大小只编码第三个有意义指标；异常点显示名称；相关不等于因果。",
+    "example": "templates/ops-gallery.html#chart-o14",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O15",
+    "name": "Status Table",
+    "family": "明细",
+    "contract": "多行实体 + 状态 + 关键值 + 更新时间",
+    "scene": "实例清单、任务清单、租户健康、告警明细",
+    "advice": "异常置顶；列值带单位；支持跳转日志/Trace；更新时间必显。",
+    "example": "templates/ops-gallery.html#chart-o15",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O16",
+    "name": "Service Dependency Graph",
+    "family": "关系图",
+    "contract": "节点、调用边、状态、流量或延迟",
+    "scene": "服务依赖、调用拓扑、故障影响面",
+    "advice": "节点按层或域分组；边宽表示流量，边色只表示异常；默认聚焦异常邻域。",
+    "example": "templates/ops-gallery.html#chart-o16",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O17",
+    "name": "Multi-Series Line",
+    "family": "折线图",
+    "contract": "同单位、同时间轴的 2–8 条时序系列",
+    "scene": "多实例 QPS、多区域延迟、多版本资源趋势",
+    "advice": "颜色、线型、符号三重编码；末端直接标注；滚动图例；支持 dataZoom。",
+    "example": "templates/ops-gallery.html#chart-o17",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O18",
+    "name": "Small Multiples Line",
+    "family": "折线图",
+    "contract": "多个同口径实体，每个实体一张共享尺度的小折线图",
+    "scene": "十几个 Pod、地区、队列或租户趋势对比",
+    "advice": "共享时间范围和 Y 轴尺度；异常面板排前；每格只保留一条主线。",
+    "example": "templates/ops-gallery.html#chart-o18",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O19",
+    "name": "Grouped Bar",
+    "family": "柱状图",
+    "contract": "分类 × 2–4 个可直接比较系列",
+    "scene": "版本对比、区域对比、预算与实际、读写吞吐",
+    "advice": "系列顺序固定；组间距大于组内距；标签长时改横向。",
+    "example": "templates/ops-gallery.html#chart-o19",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O20",
+    "name": "Diverging Bar",
+    "family": "柱状图",
+    "contract": "分类 + 正负变化值或相对基线偏差",
+    "scene": "环比变化、版本回归、容量增减、预算偏差",
+    "advice": "零线突出；正负方向标签明确；按绝对值或业务优先级排序。",
+    "example": "templates/ops-gallery.html#chart-o20",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O21",
+    "name": "Multi-Entity Radar",
+    "family": "雷达图",
+    "contract": "2–3 个实体 × 5–8 个同方向归一化维度",
+    "scene": "服务健康画像、版本能力对比、集群综合评分",
+    "advice": "每个维度写清 max 和方向；填充低透明；轮廓线和节点符号可辨。",
+    "example": "templates/ops-gallery.html#chart-o21",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O22",
+    "name": "Baseline Radar",
+    "family": "雷达图",
+    "contract": "当前值与 SLO/基线/目标值在 5–8 个维度上的对比",
+    "scene": "容量健康检查、版本验收、服务基线偏离",
+    "advice": "目标轮廓用虚线和极低填充；当前值用实线；突出低于基线的维度。",
+    "example": "templates/ops-gallery.html#chart-o22",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O23",
+    "name": "Force Relationship Graph",
+    "family": "关系图",
+    "contract": "10–80 个节点、关系边、类别、权重和状态",
+    "scene": "服务依赖探索、组件关联、告警共现、调用关系",
+    "advice": "启用 roam、拖拽和邻接聚焦；节点大小表示权重；标签只显示核心节点。",
+    "example": "templates/ops-gallery.html#chart-o23",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O24",
+    "name": "Layered Dependency Graph",
+    "family": "关系图",
+    "contract": "具有入口→服务→存储等明确层级的有向依赖",
+    "scene": "请求链路、数据管道、部署拓扑、故障传播",
+    "advice": "固定从左到右或从上到下；边箭头表示方向；减少跨层交叉。",
+    "example": "templates/ops-gallery.html#chart-o24",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O25",
+    "name": "Resource Treemap",
+    "family": "矩形树图",
+    "contract": "层级分类 + 叶子数值；面积表示资源或成本",
+    "scene": "存储占用、租户成本、表大小、服务资源份额",
+    "advice": "面积只编码一个可加总值；颜色按一级分类；异常用边框而非再用颜色。",
+    "example": "templates/ops-gallery.html#chart-o25",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O26",
+    "name": "Hierarchical Treemap",
+    "family": "矩形树图",
+    "contract": "2–4 层层级 + 可加总数值 + 可选状态",
+    "scene": "集群→命名空间→服务→Pod、数据库→Schema→表",
+    "advice": "每层边距和标题层级不同；支持钻取；默认展开到最有信息的一层。",
+    "example": "templates/ops-gallery.html#chart-o26",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O27",
+    "name": "Hierarchy Sunburst",
+    "family": "旭日图",
+    "contract": "2–4 层层级 + 数量/流量/成本等可加总值",
+    "scene": "流量路径占比、错误分类树、组织资源构成",
+    "advice": "中心到外圈保持层级一致；一级分支颜色稳定；标签沿扇区排布。",
+    "example": "templates/ops-gallery.html#chart-o27",
+    "engine": "Native SVG / HTML"
+  },
+  {
+    "id": "O28",
+    "name": "Drill-down Sunburst",
+    "family": "旭日图",
+    "contract": "可点击聚焦的层级流向数据，支持祖先/后代高亮",
+    "scene": "请求来源→接口→状态码、业务→服务→错误原因",
+    "advice": "开启 clickRootToNode；面包屑显示位置；hover 同时聚焦祖先和后代。",
+    "example": "templates/ops-gallery.html#chart-o28",
+    "engine": "Native SVG / HTML"
+  }
+]

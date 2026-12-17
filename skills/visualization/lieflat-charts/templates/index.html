@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lieflat Charts Enhanced · 76 Templates</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f5f7;--panel:#fff;--text:#172033;--muted:#667085;--line:#d9dee7;--accent:#2f6fed}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1420;--panel:#151f30;--text:#edf2f7;--muted:#9ba8ba;--line:#304057;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}.wrap{max-width:1120px;margin:auto;padding:48px 24px 72px}h1{font-size:clamp(32px,6vw,64px);letter-spacing:-.04em;margin:0 0 14px}.lead{max-width:760px;color:var(--muted);line-height:1.7}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 34px}.chip{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);background:var(--panel)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;transition:.18s ease}.card:hover{transform:translateY(-2px);border-color:var(--accent)}.card strong{font-size:20px}.card p{color:var(--muted);line-height:1.6;margin:10px 0 0}.count{float:right;color:var(--accent);font-weight:700}.wide{grid-column:1/-1}.footer{margin-top:30px;color:var(--muted);font-size:13px;line-height:1.7}@media(max-width:720px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+</style>
+</head>
+<body><main class="wrap">
+<h1>Lieflat Charts Enhanced</h1>
+<p class="lead">76 张正式模板：编辑叙事、基础图表、三秒快读、交互网络，以及面向后端、Prometheus 和 Grafana 的完整 Ops 原生 SVG 图表体系。</p>
+<div class="stats"><span class="chip">76 templates</span><span class="chip">8 example pages</span><span class="chip">SVG + HTML + 原有 Canvas/ECharts</span><span class="chip">Light / Dark</span></div>
+<section class="grid">
+<a class="card wide" href="ops-gallery.html"><span class="count">28</span><strong>Ops Monitoring</strong><p>状态、阈值、折线、柱状、分布、雷达、关系、矩形树、旭日和明细。新增部分为纯 SVG/HTML，支持搜索、筛选和懒加载。</p></a>
+<a class="card" href="lupi-gallery.html"><span class="count">15</span><strong>Lupi Editorial</strong><p>年报、论文、长文和数据故事的编辑叙事模板。</p></a>
+<a class="card" href="basics-gallery.html"><span class="count">12</span><strong>Lupi Basics</strong><p>柱、线、面积、环形、散点、瀑布、热力和进度。</p></a>
+<a class="card" href="glance-gallery.html"><span class="count">18</span><strong>Glance</strong><p>周报、汇报、Dashboard 与快速排序比较。</p></a>
+<a class="card" href="big-circular.html"><span class="count">B1</span><strong>Circular Network</strong><p>大型环形关系网络与邻接聚焦。</p></a>
+<a class="card" href="big-force.html"><span class="count">B2</span><strong>Force Network</strong><p>可拖拽的大规模力导关系图。</p></a>
+<a class="card" href="big-threads.html"><span class="count">B3</span><strong>Threads</strong><p>多阶段、多路径流向的逐路径探索。</p></a>
+</section>
+<p class="footer">统一选择建议见 <code>../docs/ALL_TEMPLATES_GUIDE.md</code>。Ops O1–O28 可完全离线运行；原有 Glance/Interactive 保持原 CDN 实现；如需离线，请下载运行时并修改对应页面脚本地址。</p>
+</main></body></html>

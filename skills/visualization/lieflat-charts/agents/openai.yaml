@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lieflat Charts Enhanced"
+  short_description: "76 template-driven charts for editorial stories, dashboards and backend monitoring"
+  default_prompt: "Use $lieflat-charts to route the request by scenario, select an exact template from the 76-chart catalog, and reuse its real implementation. For backend, Prometheus, Grafana, logs or traces, prefer O1–O28 and preserve metric semantics. For editorial stories, audit Lupi Editorial and Lupi Basics before Glance. For Ops multi-series data, preserve the mono editorial system and use line style, symbol, solid/hollow marks, grayscale, border or direct labels; do not rely on color. Degrade to small multiples or aggregation when density is too high."

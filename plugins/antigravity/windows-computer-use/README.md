@@ -32,7 +32,7 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 ```json
 {
   "entries": [
-    { "path": "D:/Github/mt-skills/plugins/antigravity" }
+    { "path": "D:/Github/skills/plugins/antigravity" }
   ]
 }
 ```
