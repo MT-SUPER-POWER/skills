@@ -13,6 +13,10 @@ mkdir -p "${NEKO_PLUGIN}/skills/neko-companion" "${NEKO_PLUGIN}/rules"
 cp "${ROOT_DIR}/skills/persona/neko-companion/SKILL.md" "${NEKO_PLUGIN}/skills/neko-companion/SKILL.md"
 cp "${ROOT_DIR}/rules/persona/neko-persona.md" "${NEKO_PLUGIN}/rules/AGENTS.md"
 
+WIN_PLUGIN="${ROOT_DIR}/plugins/antigravity/windows-computer-use"
+mkdir -p "${WIN_PLUGIN}/skills/windows-computer-use"
+cp "${ROOT_DIR}/skills/desktop/windows-computer-use/SKILL.md" "${WIN_PLUGIN}/skills/windows-computer-use/SKILL.md"
+
 # 2. Symlink every Antigravity plugin into ~/.gemini/config/plugins/
 AGY_PLUGINS_DIR="${HOME}/.gemini/config/plugins"
 mkdir -p "${AGY_PLUGINS_DIR}"

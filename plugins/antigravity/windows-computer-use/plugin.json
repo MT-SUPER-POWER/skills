@@ -1,0 +1,17 @@
+{
+  "name": "windows-computer-use",
+  "displayName": "Windows Computer Use",
+  "version": "0.1.0",
+  "logo": "assets/logo.svg",
+  "description": "Windows desktop GUI automation (Computer Use) via Windows-MCP: UI Automation tree inspection, annotated screenshots, mouse/keyboard control, and window management.",
+  "author": {
+    "name": "MT-SUPER-POWER",
+    "url": "https://github.com/MT-SUPER-POWER"
+  },
+  "repository": "https://github.com/MT-SUPER-POWER/skills",
+  "suggestedPrompts": [
+    "启动当前项目的 Electron 桌面端，截图并检查主窗口界面显示是否正常",
+    "查看当前 Windows 桌面的活跃窗口和 UIA 控件树状态",
+    "帮我操作桌面上的系统设置弹窗或文件选择对话框"
+  ]
+}
