@@ -1,0 +1,12 @@
+{
+  "name": "mt-skills",
+  "interface": { "displayName": "MT Skills" },
+  "plugins": [
+    {
+      "name": "blender",
+      "source": { "source": "local", "path": "./plugins/codex/blender" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Creative"
+    }
+  ]
+}

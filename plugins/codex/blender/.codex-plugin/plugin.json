@@ -1,0 +1,23 @@
+{
+  "name": "blender",
+  "version": "0.1.0",
+  "description": "Work in Blender with the bundled Blender Lab MCP server, add-on and Proyecto 26 skills.",
+  "author": { "name": "MT-SUPER-POWER" },
+  "repository": "https://github.com/MT-SUPER-POWER/skills",
+  "skills": "./skills/",
+  "onboardingSkill": "./skills/blender-setup/SKILL.md",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Blender",
+    "shortDescription": "连接本机 Blender，建模、调光、渲染并检查场景",
+    "longDescription": "内含 Blender Lab MCP 服务端、Blender 扩展和 Proyecto 26 的建模、材质、动画、质检与导出技能。首次连接需要 uv 和 Blender 5.2+。",
+    "developerName": "MT-SUPER-POWER",
+    "category": "Creative",
+    "brandColor": "#E87D0D",
+    "defaultPrompt": [
+      "检查 Blender 连接，只读列出当前场景的对象和面数。",
+      "为选中的模型设计三点布光，先给我看预览。",
+      "检查当前场景能否导出 GLB，列出需要修复的问题。"
+    ]
+  }
+}

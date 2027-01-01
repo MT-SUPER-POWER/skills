@@ -29,12 +29,19 @@ skills/
 │   │   ├── neko-companion/
 │   │   └── windows-computer-use/
 │   ├── claude/                     # （预留）Claude Code 插件格式（.claude-plugin/plugin.json）
-│   └── codex/                      # （预留）Codex CLI 插件格式（.codex-plugin/plugin.json）
+│   └── codex/
+│       └── blender/                # Blender Lab MCP、扩展、社区 Skills 和本地接入指南
+├── .agents/plugins/marketplace.json # Codex 本地插件市场 mt-skills
 └── scripts/
-    └── sync-antigravity.sh         # 将 SSOT 同步到 Antigravity 插件并按需选择挂载到本机
+    ├── sync-antigravity.sh         # 将 SSOT 同步到 Antigravity 插件并按需选择挂载到本机
+    ├── sync-blender.py             # 校验或分别同步两个 Blender 上游
+    └── test-blender.py             # 在临时 Blender 配置中验证 MCP
 ```
 
 ## 当前已收录内容
+
+- **[Blender（Codex 插件）](plugins/codex/blender/README.md)**
+  打包官方 Blender Lab MCP 服务端和配套扩展，完整保留 Proyecto 26 的社区技能、参考资料和 Python 脚本。第三方快照直接存放在插件内，版本及校验值见 [upstreams.json](plugins/codex/blender/upstreams.json)。
 
 - **`persona/neko-companion`（Antigravity 插件：`neko-companion`）**
   - 内置 B 站画师 `@ZipZipPipe`《大AI和小AI们》Gemini 娘（小基米 / 哈基米）设定与同宇宙邻居梗；
@@ -54,6 +61,17 @@ skills/
   - 用伪代码、控制流树、组件结构图和精简 HTML 可视化工件直观讲清复杂方案，减轻纯文字阅读负担。
 - **`visualization/lieflat-charts`**
   - 保留 48 张 Lieflat Editorial/Glance/Basics/Interactive 模板并扩展 28 张 Ops/原生 SVG 模板，支持数据叙事与运维监控可视化生成。
+
+## 本地安装（Codex）
+
+在仓库根目录运行以下命令，需要 Codex CLI、[uv](https://docs.astral.sh/uv/) 和 Blender 5.2+。
+
+```sh
+codex plugin marketplace add .
+codex plugin add blender@mt-skills
+```
+
+在新会话里让 Codex「检查 Blender 连接」。首次连接还需要在 Blender 里启用随包扩展。参见[安装、权限和同步说明](plugins/codex/blender/README.md)。
 
 ## 本地维护与按需挂载（Antigravity）
 

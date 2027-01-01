@@ -1,0 +1,4 @@
+skills/** text eol=lf
+*.zip binary
+*.lock text eol=lf
+*.txt text eol=lf
